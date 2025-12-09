@@ -1,0 +1,26 @@
+<UserControl x:Class="pantalla.Views.ControlSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="200" d:DesignWidth="150">
+    <Border Background="#1A1A1A"
+            BorderBrush="#444446" BorderThickness="1,0,1,0"
+            Padding="8">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Monitor Proyector"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,8" />
+
+            <ComboBox x:Name="MonitorSelector"
+                      SelectionChanged="MonitorSelector_SelectionChanged"
+                      Margin="0,8,0,0"
+                      Padding="10">
+                <ComboBoxItem Content="Monitor Primario" />
+                <ComboBoxItem Content="Monitor Secundario" />
+            </ComboBox>
+        </StackPanel>
+    </Border>
+</UserControl>

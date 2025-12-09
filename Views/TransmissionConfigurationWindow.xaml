@@ -1,0 +1,164 @@
+<Window x:Class="pantalla.Views.TransmissionConfigurationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configurar Transmision"
+        Height="420"
+        Width="520"
+        Background="#2D2D30"
+        Foreground="White"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Grid.ColumnSpan="2"
+                   Text="ParA?metros de transmisiA?n"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Margin="0,0,0,12"/>
+
+        <TextBlock Grid.Row="1"
+                   Grid.Column="0"
+                   Text="Monitor SalA?n:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,12,8"/>
+        <ComboBox x:Name="MonitorComboBox"
+                  Grid.Row="1"
+                  Grid.Column="1"
+                  Margin="0,0,0,8"/>
+
+        <TextBlock Grid.Row="2"
+                   Grid.Column="0"
+                   Text="Ruta FFmpeg:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,12,8"/>
+        <StackPanel Grid.Row="2"
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,8">
+            <TextBox x:Name="FfmpegPathTextBox"
+                     Width="320"
+                     Margin="0,0,8,0"/>
+            <Button Content="..."
+                    Width="32"
+                    Click="BrowseFfmpegButton_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="3"
+                   Grid.Column="0"
+                   Text="URL RTMP:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,12,8"/>
+        <TextBox x:Name="RtmpUrlTextBox"
+                 Grid.Row="3"
+                 Grid.Column="1"
+                 Margin="0,0,0,8"
+                 Text="rtmp://127.0.0.1/live/salon"/>
+
+        <TextBlock Grid.Row="4"
+                   Grid.Column="0"
+                   Text="WebSocket OBS:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,12,8"/>
+        <StackPanel Grid.Row="4"
+                    Grid.Column="1"
+                    Orientation="Vertical"
+                    Margin="0,0,0,8">
+            <TextBox x:Name="WebSocketUrlTextBox"
+                     Margin="0,0,0,4"
+                     Text="ws://127.0.0.1:4455"/>
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,4">
+                <TextBlock Text="Contraseña:"
+                           Width="80"
+                           VerticalAlignment="Center"/>
+                <PasswordBox x:Name="WebSocketPasswordBox"
+                             Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Escena:"
+                           Width="80"
+                           VerticalAlignment="Center"/>
+                <TextBox x:Name="ObsSceneTextBox"
+                         Width="200"
+                         Text="Salon"/>
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock Grid.Row="5"
+                   Grid.Column="0"
+                   Text="Cuadros por segundo:"
+                   VerticalAlignment="Center"
+                   Margin="0,0,12,8"/>
+        <TextBox x:Name="FrameRateTextBox"
+                 Grid.Row="5"
+                 Grid.Column="1"
+                 Margin="0,0,0,8"
+                 Text="30"/>
+
+        <StackPanel Grid.Row="6"
+                    Grid.ColumnSpan="2"
+                    Orientation="Vertical"
+                    Margin="0,12,0,12">
+            <TextBlock Text="Pruebas y herramientas"
+                       FontWeight="Bold"
+                       Margin="0,0,0,8"/>
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,8">
+                <Button x:Name="TestCaptureButton"
+                        Content="Verificar FFmpeg"
+                        Width="120"
+                        Margin="0,0,12,0"
+                        Click="TestCaptureButton_Click"/>
+                <Button x:Name="TestNdiButton"
+                        Content="Probar OBS"
+                        Width="120"
+                        Click="TestNdiButton_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,0,0,8">
+                <Button x:Name="LaunchFfmpegButton"
+                        Content="Abrir carpeta FFmpeg"
+                        Width="150"
+                        Margin="0,0,12,0"
+                        Click="LaunchFfmpegButton_Click"/>
+                <Button x:Name="TestStreamButton"
+                        Content="Enviar prueba corta"
+                        Width="140"
+                        Click="TestStreamButton_Click"/>
+            </StackPanel>
+            <Border Background="#1F1F1F"
+                    BorderBrush="#444446"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="10">
+                <TextBlock x:Name="TransmissionStatusTextBlock"
+                           Text="Estatus pendiente..."
+                           TextWrapping="Wrap"/>
+            </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Row="7"
+                    Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+            <Button Content="Cerrar"
+                    Width="100"
+                    Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

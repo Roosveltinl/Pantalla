@@ -1,0 +1,227 @@
+<Window x:Class="pantalla.Views.LyricManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:pantalla.Views"
+        Title="Manejar Líricas"
+        Height="520"
+        Width="960"
+        WindowStartupLocation="CenterOwner"
+        Background="#323232">
+    <Window.Resources>
+        <Style x:Key="PanelLabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="Foreground" Value="Gainsboro"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Background" Value="#2F4F6F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#1C2C3D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="EntryTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="Background" Value="#4B4B4B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#1C1C1C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style x:Key="LyricListBoxStyle" TargetType="ListBox">
+            <Setter Property="Background" Value="#4B4B4B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#1C1C1C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="20"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="#3F3F3F"
+                Padding="12"
+                CornerRadius="6">
+            <StackPanel>
+                <TextBlock Text="Acciones"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Margin="0,0,0,12"
+                           FontSize="14"/>
+                <TextBox x:Name="ManualLyricTextBox"
+                         Style="{StaticResource EntryTextBoxStyle}"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         Tag="Pegar texto de lirica"
+                         Foreground="Gray"
+                         Text="Pegar texto de lirica"
+                         GotFocus="ManualLyricTextBox_GotFocus"
+                         LostFocus="ManualLyricTextBox_LostFocus"
+                         TextChanged="ManualLyricTextBox_TextChanged"
+                         Height="140"
+                         Margin="0,0,0,12"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                <CheckBox x:Name="UppercaseCheckBox"
+                          Content="Mayúsculas"
+                          Foreground="White"
+                          Margin="0,0,0,6"/>
+                <CheckBox x:Name="InterlineCheckBox"
+                          Content="Separar líneas"
+                          Foreground="White"
+                          Margin="0,0,0,12"/>
+                <ComboBox x:Name="LinesPerScreenComboBox"
+                          SelectedIndex="3"
+                          Margin="0,0,0,12">
+                    <ComboBoxItem Content="1 Línea por pantalla" Tag="1"/>
+                    <ComboBoxItem Content="2 Líneas por pantalla" Tag="2"/>
+                    <ComboBoxItem Content="3 Líneas por pantalla" Tag="3"/>
+                    <ComboBoxItem Content="4 Líneas por pantalla" Tag="4"/>
+                </ComboBox>
+                <Button x:Name="LoadTextButton"
+                        Content="Cargar texto"
+                        Style="{StaticResource ActionButtonStyle}"
+                        IsEnabled="False"
+                        Click="LoadFromTextButton_Click"/>
+                <Button x:Name="LoadFromFileButton"
+                        Content="Cargar archivo"
+                        Style="{StaticResource ActionButtonStyle}"
+                        IsEnabled="True"
+                        Click="LoadFromFileButton_Click"/>
+                <Button x:Name="SaveButton"
+                        Content="Guardar"
+                        Style="{StaticResource ActionButtonStyle}"
+                        IsEnabled="False"
+                        Click="SaveLyricButton_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Background="#3B3B3B"
+                    Padding="12"
+                    CornerRadius="6"
+                    Grid.Row="0"
+                    Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Cantante" Style="{StaticResource PanelLabelStyle}"/>
+                        <TextBox x:Name="SingerNameTextBox"
+                                 Style="{StaticResource EntryTextBoxStyle}"
+                                 TextChanged="SingerNameTextBox_TextChanged"/>
+                    </StackPanel>
+                    <Rectangle Grid.Column="1"
+                               Width="1"
+                               Margin="12,0"
+                               Fill="#1E1E1E"/>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Lírica" Style="{StaticResource PanelLabelStyle}"/>
+                        <TextBox x:Name="LyricNameTextBox"
+                                 Style="{StaticResource EntryTextBoxStyle}"
+                                 TextChanged="LyricNameTextBox_TextChanged"/>
+                    </StackPanel>
+                    <Rectangle Grid.Column="3"
+                               Width="1"
+                               Margin="12,0"
+                               Fill="#1E1E1E"/>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Contenido" Style="{StaticResource PanelLabelStyle}"/>
+                        <TextBox x:Name="LyricItemTextBox"
+                                 Style="{StaticResource EntryTextBoxStyle}"
+                                 AcceptsReturn="True"
+                                 TextChanged="LyricItemTextBox_TextChanged"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Background="#3B3B3B"
+                    Padding="12"
+                    CornerRadius="6"
+                    Grid.Row="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Cantantes" Style="{StaticResource PanelLabelStyle}"/>
+                        <ListBox x:Name="SingerNamesListBox"
+                                 Style="{StaticResource LyricListBoxStyle}"
+                                 SelectionChanged="SingerNamesListBox_SelectionChanged">
+                            <ListBox.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Editar" Click="SingerNamesList_EditMenuItem_Click"/>
+                                </ContextMenu>
+                            </ListBox.ContextMenu>
+                        </ListBox>
+                    </StackPanel>
+                    <Rectangle Grid.Column="1"
+                               Width="1"
+                               Margin="12,0"
+                               Fill="#1E1E1E"/>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Líricas" Style="{StaticResource PanelLabelStyle}"/>
+                        <ListBox x:Name="LyricNamesListBox"
+                                 Style="{StaticResource LyricListBoxStyle}"
+                                 SelectionChanged="LyricNamesListBox_SelectionChanged">
+                            <ListBox.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Usar" Click="UseLyricButton_Click"/>
+                                    <MenuItem Header="Agendar" Click="ScheduleLyricButton_Click"/>
+                                    <MenuItem Header="Editar" Click="LyricNamesList_EditMenuItem_Click"/>
+                                    <MenuItem Header="Eliminar" Click="DeleteLyricButton_Click"/>
+                                </ContextMenu>
+                            </ListBox.ContextMenu>
+                        </ListBox>
+                    </StackPanel>
+                    <Rectangle Grid.Column="3"
+                               Width="1"
+                               Margin="12,0"
+                               Fill="#1E1E1E"/>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Contenido" Style="{StaticResource PanelLabelStyle}"/>
+                        <ListBox x:Name="LyricItemsListBox"
+                                 Style="{StaticResource LyricListBoxStyle}"
+                                 SelectionChanged="LyricItemsListBox_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="{x:Type local:LyricLineResult}">
+                                    <Border BorderBrush="#1C1C1C"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="4,2">
+                                        <TextBlock Text="{Binding Text}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="White"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                            <ListBox.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Editar" Click="LyricItemsList_EditMenuItem_Click"/>
+                                </ContextMenu>
+                            </ListBox.ContextMenu>
+                        </ListBox>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

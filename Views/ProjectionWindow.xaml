@@ -1,0 +1,58 @@
+<Window x:Class="pantalla.Views.ProjectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ProjectionWindow"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="Black"
+        Topmost="True"
+        WindowStartupLocation="Manual">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                x:Name="HeaderBorder"
+                Background="Black"
+                Padding="20">
+            <TextBlock x:Name="ReferenceText"
+                       Foreground="#4FC3F7"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       TextAlignment="Center" />
+        </Border>
+
+        <Border Grid.Row="1"
+                x:Name="ContentBorder"
+                Background="#0D0D0D"
+                Padding="40">
+            <Grid>
+                <MediaElement x:Name="VideoPlayer"
+                              Stretch="Uniform"
+                              Visibility="Collapsed"
+                              LoadedBehavior="Manual"
+                              UnloadedBehavior="Manual"
+                              MediaOpened="VideoPlayer_MediaOpened"
+                              MediaEnded="VideoPlayer_MediaEnded" />
+                <ScrollViewer x:Name="VerseScroll"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="VerseText"
+                               Foreground="White"
+                               FontSize="56"
+                               FontWeight="DemiBold"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               LineHeight="64" />
+                </ScrollViewer>
+                <Image x:Name="ImageViewer"
+                       Stretch="Uniform"
+                       Visibility="Collapsed" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
